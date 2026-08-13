@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function() {
+        var isIgnorable = function(msg) {
+          if (!msg) return false;
+          var str = typeof msg === 'string' ? msg : (msg.message || msg.toString() || JSON.stringify(msg) || '');
+          return str.includes('Connection interrupted while trying to subscribe') || 
+                 str.includes('Allowlist') || 
+                 str.includes('cloud.reown.com') ||
+                 str.includes('relay.walletconnect.org') ||
+                 str.includes('Cross-Origin-Opener-Policy') ||
+                 str.includes('Failed to fetch');
+        };
+        var origError = console.error;
+        console.error = function() {
+          var args = Array.prototype.slice.call(arguments);
+          if (args.some(isIgnorable)) return;
+          origError.apply(console, args);
+        };
+        var origWarn = console.warn;
+        console.warn = function() {
+          var args = Array.prototype.slice.call(arguments);
+          if (args.some(isIgnorable)) return;
+          origWarn.apply(console, args);
+        };
+        window.addEventListener('unhandledrejection', function(e) {
+          if (isIgnorable(e.reason)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+        window.addEventListener('error', function(e) {
+          if (isIgnorable(e.error) || isIgnorable(e.message)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+    <script>
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var customFetch = originalFetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() { return customFetch; },
+            set: function(val) { customFetch = val; },
+            configurable: true,
+            enumerable: true
+          });
+        } catch(e) {}
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MetaToEx - MetaMask to Exchange Bridge | 1-Click Crypto Transfers</title>
+    <meta name="description" content="Instant Crypto Transfer from MetaMask to Binance, KuCoin, OKX, Bybit, and Coinbase with 1-Click non-custodial bridging." />
+    <meta property="og:title" content="MetaToEx - 1-Click MetaMask to Exchange Bridge" />
+    <meta property="og:description" content="Instantly transfer your crypto from MetaMask directly to exchange deposit addresses safely, non-custodially, and with zero private key exposure." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://metatoex.com" />
+    <meta property="og:image" content="https://metatoex.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MetaToEx - 1-Click MetaMask to Exchange Bridge" />
+    <meta name="twitter:description" content="Transfer crypto from MetaMask directly to Binance, KuCoin, OKX & Bybit in 1 click." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MetaToEx",
+        "operatingSystem": "Web",
+        "applicationCategory": "FinanceApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "MetaToEx is a non-custodial bridge allowing 1-click transfers from MetaMask to major centralized exchange deposit addresses."
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

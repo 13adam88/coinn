@@ -1,0 +1,6 @@
+{
+  "name": "Crypto Bridge Pro",
+  "description": "1-Click Web3 to Exchange SaaS Bridge with Stripe Plans and Automated 1% Fee Smart Contract.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
